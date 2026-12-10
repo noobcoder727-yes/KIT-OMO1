@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroWorld – Reklamační portál</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>ElectroWorld – Reklamační portál</h1>
+        <p class="subtitle">Prototyp procesu vyřízení reklamace</p>
+      </div>
+      <div class="role-switch">
+        <label for="role-select">Pohled:</label>
+        <select id="role-select">
+          <option value="ZÁKAZNÍK">Zákazník</option>
+          <option value="PRACOVNÍK">Pracovník</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button data-view="new" class="active">Nová reklamace</button>
+    <button data-view="list">Seznam reklamací</button>
+  </nav>
+
+  <main>
+    <!-- NOVÁ REKLAMACE -->
+    <section id="view-new" class="view active">
+      <h2>Podání reklamace</h2>
+      <p class="hint">
+        Povinná pole jsou označena *. Pokud chybí popis nebo přílohy, reklamace se
+        přesto vytvoří ve stavu <strong>„Čeká na doplnění"</strong> a můžete je doplnit později.
+      </p>
+      <form id="complaint-form" novalidate>
+        <div class="field">
+          <label for="orderNumber">Číslo objednávky * <span class="fmt">(např. OBJ-102, EW-2024-00123)</span></label>
+          <input type="text" id="orderNumber" name="orderNumber" placeholder="OBJ-102 nebo EW-2024-00123">
+          <span class="error" id="err-orderNumber"></span>
+        </div>
+        <div class="field">
+          <label for="customerName">Jméno a příjmení *</label>
+          <input type="text" id="customerName" name="customerName">
+          <span class="error" id="err-customerName"></span>
+        </div>
+        <div class="field">
+          <label for="customerEmail">E-mail *</label>
+          <input type="email" id="customerEmail" name="customerEmail">
+          <span class="error" id="err-customerEmail"></span>
+        </div>
+        <div class="field">
+          <label for="defectDescription">Popis závady <span class="fmt">(nepovinné při podání, min. 20 znaků pro kompletní)</span></label>
+          <textarea id="defectDescription" name="defectDescription" rows="4"></textarea>
+          <span class="error" id="err-defectDescription"></span>
+        </div>
+        <div class="field">
+          <label for="purchaseDoc">Doklad o koupi (faktura) <span class="fmt">(nepovinné při podání)</span></label>
+          <input type="file" id="purchaseDoc" name="purchaseDoc" accept=".pdf,.jpg,.png">
+          <span class="error" id="err-purchaseDoc"></span>
+        </div>
+        <div class="field">
+          <label for="photo">Fotografie poškození <span class="fmt">(nepovinné při podání)</span></label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+          <span class="error" id="err-photo"></span>
+        </div>
+        <button type="submit">Odeslat reklamaci</button>
+      </form>
+    </section>
+
+    <!-- SEZNAM -->
+    <section id="view-list" class="view">
+      <h2>Seznam reklamací</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Objednávka</th><th>Zákazník</th><th>Stav</th><th>Datum</th><th>Akce</th></tr>
+        </thead>
+        <tbody id="complaint-tbody"></tbody>
+      </table>
+      <div class="actions-row">
+        <button id="clear-btn" class="secondary">Smazat všechna data (reset pro testování)</button>
+        <button id="reset-stock-btn" class="secondary">Obnovit sklad na výchozí stav</button>
+      </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="view-detail" class="view">
+      <button id="back-btn">← Zpět na seznam</button>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
